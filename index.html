@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Oxbow Command</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FF4500'/%3E%3Cpath d='M7 25 L13 7 H25 L19 25 Z' fill='%230B0B0C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--p1:#131315;--p2:#1A1A1D;--ln:#26262A;--bone:#F1EEE6;--mute:#8C8A84;--dim:#55544F;--blaze:#FF4500;--amber:#FFC233;--c:#FF4500;--f:#FF4500}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--bone);font:15px/1.45 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.m{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.x{font-family:Archivo,Arial,sans-serif;font-style:italic;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
+.app{display:grid;grid-template-columns:292px minmax(0,1fr);min-height:100vh}
+/* ---------- tower ---------- */
+.tower{background:#050506;border-right:1px solid var(--ln);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+.brand{padding:18px 18px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ln)}
+.brand img{height:17px;display:block}
+.lap{font:600 11px 'JetBrains Mono';color:var(--mute);text-align:right;line-height:1.3}.lap b{color:var(--bone);font-size:13px}
+.thd{display:grid;grid-template-columns:1fr auto;padding:10px 14px 6px;font:600 10.5px 'JetBrains Mono';color:var(--dim);letter-spacing:.06em}
+.trow{display:grid;grid-template-columns:28px 6px 1fr 82px;align-items:center;padding:0 14px;height:58px;border-bottom:1px solid #151517;cursor:pointer;transition:background .12s}
+.trow:hover{background:#121214}
+.trow .pos{font:800 15px 'JetBrains Mono'}
+.trow .st{width:4px;height:32px;background:var(--tc)}
+.trow .nm{padding-left:12px;font-size:19px;line-height:1}
+.trow .nm small{display:block;font:600 10.5px 'JetBrains Mono';font-style:normal;color:var(--mute);margin-top:5px;text-transform:none;letter-spacing:0}
+.trow .gap{text-align:right;font:800 15px 'JetBrains Mono'}
+.trow .gap small{display:block;font-size:10px;font-weight:600;color:var(--mute)}
+.trow.on{background:var(--tc);color:#0B0B0C}
+.trow.on .pos,.trow.on .gap,.trow.on .gap span,.trow.on .nm small,.trow.on .gap small{color:#0B0B0C!important}
+.trow.on .st{background:#0B0B0C}
+.trow.all{grid-template-columns:28px 6px 1fr;height:52px}
+.trow.all .nm{font-size:17px}
+.stamp{padding:12px 14px;font:600 11px 'JetBrains Mono';color:var(--mute);border-top:1px solid var(--ln);display:flex;gap:8px;align-items:center}
+.stamp i{width:8px;height:8px;background:#C6F432;flex:none}.stamp.stale i{background:var(--blaze)}.stamp.stale{color:var(--blaze)}
+.tkey{margin-top:auto;padding:14px;font:11px/1.7 'JetBrains Mono';color:var(--dim);border-top:1px solid var(--ln)}
+.tkey a{color:var(--mute);border-bottom:1px solid var(--dim)}
+.dn{color:var(--blaze)}
+main{min-width:0}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:58% 42%;height:340px;position:relative;overflow:hidden}
+.hero .field{background:var(--f);box-shadow:inset 10px 0 0 var(--c)}
+.hero .ph{background-size:cover;background-position:center 35%;filter:grayscale(1) contrast(1.15) brightness(.85)}
+.hero .big{position:absolute;left:0;right:0;padding-left:30px;bottom:-34px;z-index:3;color:#0B0B0C;font-size:clamp(150px,20vw,300px);line-height:.78;white-space:nowrap;pointer-events:none}
+.hero .big i{font-size:.42em;margin-left:.05em}
+.hero .cl-a{clip-path:inset(0 42% 0 0)}.hero .cl-b{color:var(--bone);clip-path:inset(0 0 0 58%)}
+.hero .tag{position:absolute;left:40px;right:44%;top:28px;z-index:4;color:#0B0B0C;font:800 12.5px 'JetBrains Mono';letter-spacing:.04em;text-transform:uppercase}
+.hero .side{position:absolute;right:22px;bottom:18px;z-index:4;display:flex;gap:6px}
+.hero .side a{background:#0B0B0C;color:var(--bone);padding:6px 10px;font:600 12px 'JetBrains Mono'}
+.hero .side a:hover{background:var(--bone);color:#0B0B0C}
+.homehero{position:relative;height:310px;overflow:hidden;background:#000}
+.homehero .ph{position:absolute;inset:0;background-size:cover;background-position:center 40%;filter:grayscale(1) contrast(1.2) brightness(.55)}
+.homehero .stripe{position:absolute;left:0;top:0;bottom:0;width:58%;background:var(--f);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.homehero .big{position:absolute;left:0;right:0;padding-left:36px;bottom:30px;color:#0B0B0C;font-size:clamp(84px,9.5vw,150px);line-height:.82;pointer-events:none}
+.homehero .cl-a{clip-path:polygon(0 0,58% 0,47.6% 100%,0 100%)}.homehero .cl-b{color:var(--bone);clip-path:polygon(58% 0,100% 0,100% 100%,47.6% 100%)}
+.homehero .tag{position:absolute;left:40px;top:28px;color:#0B0B0C;font:800 12.5px 'JetBrains Mono';letter-spacing:.04em;text-transform:uppercase;z-index:3}
+.homehero .side{position:absolute;right:28px;bottom:30px;z-index:3}
+.homehero .side span{font:600 13px 'JetBrains Mono';color:var(--bone);background:#0B0B0C;padding:7px 11px;display:inline-block}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px 36px;border-bottom:1px solid var(--ln);background:var(--p1)}
+.flag{font:800 12px 'JetBrains Mono';padding:7px 10px;color:#0B0B0C;letter-spacing:.06em;white-space:nowrap}
+.verdict p{font-size:19px;line-height:1.35;font-weight:700}
+.verdict p span{display:block;color:var(--mute);font-size:15px;font-weight:500;margin-top:2px}
+/* ---------- tabs ---------- */
+.tabs{display:flex;padding:0 36px;gap:4px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg);z-index:20;overflow-x:auto;scrollbar-width:none}
+.tabs a{font:italic 900 17px Archivo;font-stretch:125%;text-transform:uppercase;padding:16px 18px 14px;color:var(--dim);position:relative;white-space:nowrap}
+.tabs a:hover{color:var(--mute)}.tabs a.on{color:var(--bone)}
+.tabs a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:4px;background:var(--c);transform:skewX(-18deg)}
+.tabs sup{font:700 11px 'JetBrains Mono';font-style:normal;margin-left:5px;color:var(--mute)}.tabs sup.hot{color:var(--blaze)}
+.pad{padding:30px 36px 60px}
+.h2{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.h2 h2{font-size:26px;line-height:1}
+.h2 .n{font:12px 'JetBrains Mono';color:var(--mute)}
+.blk{margin-bottom:44px}
+.note{font:12px/1.6 'JetBrains Mono';color:var(--mute);margin-top:8px}
+.note a,.more-link{color:var(--bone);border-bottom:1px solid var(--c)}
+/* lists */
+.radio{display:grid;gap:8px}
+.radio>div,.radio>a{display:grid;grid-template-columns:118px 1fr;background:var(--p1);border-left:4px solid var(--lc,var(--dim))}
+.radio>div>span:first-child,.radio>a>span:first-child{font:800 11px 'JetBrains Mono';padding:14px 12px;color:var(--lc,var(--mute));letter-spacing:.05em}
+.radio>div>span:last-child,.radio>a>span:last-child{padding:12px 14px;font-size:15.5px}
+.radio>a:hover{background:var(--p2)}
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.read{border-left:4px solid var(--c);background:var(--p1)}
+.read>div{padding:16px 20px;border-bottom:1px solid var(--ln)}.read>div:last-child{border-bottom:0}
+.read label{font:700 10.5px 'JetBrains Mono';color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.read b{display:block;font:italic 900 38px/1 Archivo;font-stretch:115%;margin:7px 0 5px}
+.read em{font:normal 12px 'JetBrains Mono';color:var(--mute)}
+.moves{display:grid;grid-template-columns:1.5fr 1fr;gap:3px}
+.moves>div{padding:18px 20px;background:var(--p1)}
+.moves>div:first-child{background:var(--blaze);color:#0B0B0C}
+.moves h3{font-size:20px;margin-bottom:10px}
+.moves li{list-style:none;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14.5px}
+.moves>div:first-child li{border-top-color:rgba(0,0,0,.2)}
+/* controls */
+.seg{display:flex;gap:2px;flex-wrap:wrap}
+.seg button{font:700 12px 'JetBrains Mono';padding:7px 11px;background:var(--p2);color:var(--mute)}
+.seg button.on{background:var(--c);color:#0B0B0C}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap}
+/* charts */
+.chart{position:relative;width:100%}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ro{position:absolute;pointer-events:none;background:#0B0B0C;border:1px solid var(--c);padding:9px 11px;font:12px/1.6 'JetBrains Mono';display:none;min-width:160px;z-index:5}
+.ro b{color:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+/* box score */
+.box{width:100%;border-collapse:collapse;font:14px 'JetBrains Mono'}
+.box th{font:700 10.5px 'JetBrains Mono';color:var(--mute);text-align:right;padding:0 12px 10px;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--bone)}
+.box th:first-child,.box td:first-child{text-align:left}
+.box td{padding:12px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}
+.box td:first-child{font:italic 900 15px Archivo;font-stretch:115%;text-transform:uppercase}
+.box .bad{color:var(--blaze)}
+/* split bars */
+.srow{display:grid;grid-template-columns:110px 1fr 190px;gap:16px;align-items:center;margin-bottom:12px}
+.srow .lab{font:700 11px 'JetBrains Mono';color:var(--mute);text-transform:uppercase}
+.srow .bar{display:flex;height:28px}
+.srow .bar div{font:700 11px 'JetBrains Mono';color:#0B0B0C;padding:7px 8px;overflow:hidden;white-space:nowrap}
+.srow .v{font:12.5px 'JetBrains Mono'}
+/* ad board */
+.boardtools{display:flex;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;align-items:center}
+.lanes{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:28px;align-items:start}
+.lane h3{font-size:22px;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:4px solid var(--lc);margin-bottom:16px}
+.lane h3 span{font:700 13px 'JetBrains Mono';font-style:normal;color:var(--mute)}
+.lane h3 small{display:block;font:600 11px 'JetBrains Mono';font-style:normal;color:var(--mute);text-transform:none;letter-spacing:0;margin-top:4px}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+.lane:not(.live) .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{text-align:left;display:block;width:100%}
+.card .im{aspect-ratio:4/5;background:#1a1a1d center/cover;position:relative;overflow:hidden}
+.card .im .fmt{position:absolute;left:0;top:0;background:#0B0B0C;font:700 10.5px 'JetBrains Mono';padding:4px 7px;text-transform:uppercase;letter-spacing:.04em}
+.card .im .rs{position:absolute;right:0;bottom:0;font:italic 900 20px/1 Archivo;font-stretch:115%;padding:6px 8px;color:#0B0B0C;background:var(--c)}
+.card .im .rs.bad{background:var(--blaze)}
+.card .im .rs.na{background:#0B0B0C;color:var(--mute);font:700 11px 'JetBrains Mono'}
+.card .im .ph{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;font:italic 900 20px Archivo;font-stretch:125%;color:var(--dim);text-transform:uppercase;background:repeating-linear-gradient(135deg,#19191c 0 10px,#151517 10px 20px);text-align:center;padding:10px}
+.card .im .ph small{font:11px 'JetBrains Mono';font-style:normal;text-transform:none;color:var(--mute)}
+.card .im .ov{position:absolute;left:0;right:0;bottom:0;background:rgba(11,11,12,.92);padding:8px 9px;font:11.5px/1.5 'JetBrains Mono';transform:translateY(101%);transition:transform .18s}
+.card:hover .im .ov,.card:focus-visible .im .ov{transform:none}
+.lane.off .card .im{filter:grayscale(1) brightness(.7)}
+.card .cap{font-size:13px;font-weight:700;margin-top:8px;line-height:1.25;word-break:break-word}
+.card .mt{font:11.5px 'JetBrains Mono';color:var(--mute);margin-top:3px}
+.morebtn{width:100%;padding:10px;margin-top:14px;border:1px dashed var(--dim);font:12px 'JetBrains Mono';color:var(--mute);grid-column:1/-1}
+.morebtn:hover{color:var(--bone);border-color:var(--bone)}
+.empty{font:12.5px 'JetBrains Mono';color:var(--dim);padding:16px 0;grid-column:1/-1}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.card .mt,.card .cap{overflow-wrap:anywhere}.boxwrap{overflow-x:auto}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:70;display:none}.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--p1);border-left:4px solid var(--c);z-index:71;transform:translateX(105%);transition:transform .22s ease;overflow:auto;padding:24px}
+.drawer.on{transform:none}
+.drawer .xbtn{position:absolute;right:16px;top:12px;font:italic 900 30px Archivo;color:var(--mute)}
+.drawer .kick{font:700 11.5px 'JetBrains Mono';color:var(--mute);text-transform:uppercase;letter-spacing:.05em;padding-right:40px}
+.drawer h3{font-size:30px;line-height:1;margin:12px 0 16px;word-break:break-word}
+.drawer img{width:100%;display:block}
+.drawer .kv{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 14px;border-top:1px solid var(--ln)}
+.drawer .kv div{padding:12px 0;border-bottom:1px solid var(--ln)}
+.drawer .kv label{font:700 10.5px 'JetBrains Mono';color:var(--mute);text-transform:uppercase}
+.drawer .kv b{display:block;font:italic 900 30px/1 Archivo;font-stretch:115%;margin-top:6px}
+.drawer .fine{font:12px/1.7 'JetBrains Mono';color:var(--mute);word-break:break-word}
+.btn{display:inline-block;padding:11px 15px;background:var(--bone);color:#0B0B0C;font:700 13px Archivo;margin:14px 8px 0 0}
+.btn:hover{background:var(--c)}
+/* tasks */
+.tcols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--ln);font:11.5px/1.7 'JetBrains Mono';color:var(--dim)}
+.foot a{color:var(--mute);border-bottom:1px solid var(--dim)}
+.lock{max-width:420px;margin:18vh auto;text-align:center;padding:0 20px}
+.lock input{margin-top:18px;width:100%;background:var(--p1);border:1px solid var(--ln);color:var(--bone);padding:12px;font:14px 'JetBrains Mono'}
+.fade{animation:fd .25s ease both}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:1150px){.lanes{grid-template-columns:1fr}.lane .plates,.lane:not(.live) .plates{grid-template-columns:repeat(4,minmax(0,1fr))}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .tower{flex-direction:row;height:auto;position:sticky;top:0;z-index:40;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--ln);scrollbar-width:none}
+ .brand{border-bottom:0;border-right:1px solid var(--ln);padding:0 14px;flex:none}.brand .lap{display:none}
+ .thd,.tkey,.stamp{display:none}
+ .trow,.trow.all{grid-template-columns:20px 6px auto;min-width:max-content;height:56px;border-bottom:0;border-right:1px solid #151517;padding:0 14px 0 10px}
+ .trow .gap{display:none}.trow .nm{font-size:16px;padding-left:9px}.trow .nm small{font-size:10px}.trow.all .nm{font-size:14px}
+ .hero{grid-template-columns:1fr;height:250px}.hero .ph,.hero .cl-b{display:none}.hero .cl-a{clip-path:none}
+ .hero .big{font-size:118px;bottom:-16px;padding-left:16px}.hero .tag{left:22px;right:16px;top:20px;font-size:11px}.hero .side{display:none}
+ .homehero{height:250px}.homehero .stripe{width:100%;clip-path:none}.homehero .cl-a{clip-path:none}.homehero .cl-b{display:none}.homehero .big{font-size:60px;padding-left:16px;bottom:62px}.homehero .tag{left:18px;right:16px;font-size:11px;top:18px}.homehero .side{left:16px;right:auto;bottom:18px}.homehero .side span{font-size:11.5px}
+ .verdict{padding:16px;gap:12px;grid-template-columns:1fr}.verdict p{font-size:17px}.flag{justify-self:start}
+ .tabs{padding:0 6px}.tabs a{font-size:15px;padding:14px 12px 12px}
+ .pad{padding:24px 16px 50px}.split,.moves,.tcols{grid-template-columns:1fr}
+ .radio>div,.radio>a{grid-template-columns:84px 1fr}.radio>div>span:last-child,.radio>a>span:last-child{font-size:14.5px}
+ .lane .plates,.lane:not(.live) .plates,.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.box td,.box th{padding:10px 5px;font-size:12px}.box td:first-child{font-size:12.5px}
+ .srow{grid-template-columns:1fr;gap:6px}
+ .h2 h2{font-size:21px}
+}
+</style></head><body>
+<div class="app"><aside class="tower" id="tower"></aside><main id="main"></main></div>
+<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-hidden="true" inert></aside>
+<script>
+/* ---------- setup ---------- */
+const FALL=['#3D8BFF','#C6F432','#F2A93B','#5FD3FF','#2FE0C0','#B48CFF','#FF7AB0','#9BE15D'];
+const HL=c=>ST[c.health]?c.health:'grey';const ST={red:'#FF4500',yellow:'#FFC233',green:'#C6F432',grey:'#8C8A84'},SL={red:'NEEDS YOU',yellow:'WATCH',green:'ON TRACK',grey:'NO TARGET'},RK={red:0,yellow:1,green:2,grey:3};
+const HQ=()=>(D&&D.links&&D.links.hq)||'#',ADS_DB=()=>(D&&D.links&&D.links.ads_db)||'#';
+let KEY='';try{const u=new URLSearchParams(location.search).get('k');KEY=u||localStorage.getItem('oxk')||'';if(u){history.replaceState(null,'',location.pathname+location.hash)}}catch(e){KEY=new URLSearchParams(location.search).get('k')||''}
+/* ---------- encrypted storage (AES-GCM, key from the access key) ---------- */
+let RAW=null,AESK=null;const TE=new TextEncoder();
+async function initKey(){const base=await crypto.subtle.importKey('raw',TE.encode(KEY),'PBKDF2',false,['deriveBits']);RAW=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:TE.encode('oxbow-command/v1'),iterations:200000,hash:'SHA-256'},base,256));AESK=await crypto.subtle.importKey('raw',RAW,'AES-GCM',false,['decrypt'])}
+async function nameOf(p){const b=new Uint8Array(RAW.length+TE.encode(p).length);b.set(RAW);b.set(TE.encode(p),RAW.length);const h=new Uint8Array(await crypto.subtle.digest('SHA-256',b));return [...h].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+async function getEnc(p,fresh){const r=await fetch('a/'+(await nameOf(p))+'.txt'+(fresh?'?t='+Date.now():''),{cache:fresh?'no-store':'default'});if(!r.ok)throw 'missing';const t=(await r.text()).trim();const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},AESK,b.slice(12))}
+const IMG=new Map();function imgURL(p){if(!IMG.has(p))IMG.set(p,getEnc(p).then(buf=>URL.createObjectURL(new Blob([buf],{type:p.endsWith('.png')?'image/png':'image/jpeg'}))).catch(()=>null));return IMG.get(p)}
+function hydrate(){document.querySelectorAll('[data-bg]').forEach(el=>{const p=el.dataset.bg;el.removeAttribute('data-bg');imgURL(p).then(u=>{if(u)el.style.backgroundImage=`url("${u}")`})});document.querySelectorAll('img[data-src]').forEach(el=>{const p=el.dataset.src;el.removeAttribute('data-src');imgURL(p).then(u=>{if(u)el.src=u})})}
+new MutationObserver(()=>hydrate()).observe(document.body,{childList:true,subtree:true});
+const $=s=>document.querySelector(s),$a=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cssu=u=>encodeURI(u).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29');
+const safe=u=>/^https:\/\//.test(u||'')?esc(u):'#';
+const $$=(v,d=0)=>v==null||isNaN(v)?'—':'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const x2=v=>v==null||!isFinite(v)?'—':Number(v).toFixed(2)+'x';
+const md=t=>new Date(t+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const wd=t=>new Date(t+'T12:00').toLocaleDateString('en-US',{weekday:'short'});
+const sp=r=>r.meta_spend+r.google_spend;
+function nice(v){v=v||1;const e=10**Math.floor(Math.log10(v/4));for(const m of[1,2,2.5,5,10])if(m*e*4>=v)return m*e*4;return v}
+const fm=v=>v>=1000?'$'+(v/1000).toFixed(v%1000?1:0)+'k':'$'+Math.round(v);
+let D=null,openLanes={};
+const col=c=>c.color||FALL[D.clients.indexOf(c)%FALL.length];
+const nm=c=>c.display||c.name;
+const dday=()=>+D.through.slice(8),rng=()=>`Dec 1–${dday()}`;
+const pct=c=>c.target&&c.mtd.roas!=null&&isFinite(c.mtd.roas)?Math.round(c.mtd.roas/c.target*100):null;
+const capp=c=>c.cap?Math.round(c.projected/c.cap*100):null;
+const both=c=>c.mtd.meta>0&&c.mtd.google>0;
+const todayAll=()=>[...(D.today?.leo||[]),...(D.today?.watch||[])];
+const vc=c=>todayAll().some(t=>/view-credited/i.test(t)&&[c.name,c.short,...(c.aliases||[])].some(n=>t.startsWith(n+':')));
+const lead=c=>{const n=c.needs||[];return (n.find(x=>x.level==='red')||n.find(x=>x.level==='amber')||{text:c.why}).text};
+const order=()=>[...D.clients].sort((a,b)=>(RK[HL(a)]-RK[HL(b)])||((pct(a)??-1)-(pct(b)??-1)));
+function lead2(t){const m=String(t).match(/^([^:]{2,30}):\s(.*)$/);return m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(t)}
+function pretty(n){const s=String(n).split(' · ')[0];let p=s.replace(/^[A-Z][A-Z0-9]+_/,'').replace(/_(\d+x\d+)(?=_|$| )/g,'').replace(/_v\d+(?=_|$| )/gi,'').replace(/ ?\(1\)/,'').replace(/ - Copy$/,' (copy)').replace(/_proof/,'').replace(/_/g,' ').replace(/\s+/g,' ').trim();return /^\d+$/.test(p)||!p?s.replace(/_/g,' '):p}
+
+/* ---------- load ---------- */
+function load(){if(!KEY||!window.crypto||!crypto.subtle)return lock();initKey().then(()=>getEnc('data.json',true)).catch(()=>{throw'lock'}).then(b=>{D=JSON.parse(new TextDecoder().decode(b));try{localStorage.setItem('oxk',KEY)}catch(_){}route()}).catch(e=>{if(e==='lock')return lock();console.error(e);$('#main').innerHTML='<div class="lock"><h1 class="x" style="font-size:40px">Could not load the numbers</h1><p class="note">Refresh the page. If it keeps failing, the morning run may not have finished.</p></div>'})}
+function lock(){$('#main').innerHTML=`<div class="lock fade"><h1 class="x" style="font-size:52px">Locked</h1><p class="note">${KEY?'That key did not open the numbers. ':''}Open this from Notion OXBOW HQ, or paste the access key.</p><input id="kin" placeholder="Access key" aria-label="Access key"></div>`;$('#kin').onchange=e=>{KEY=e.target.value.trim();try{localStorage.setItem('oxk',KEY)}catch(_){}load()}}
+
+/* ---------- router: #/ , #/a/<id>[/tab] (legacy #<id> too) ---------- */
+function parse(){let h=location.hash.replace(/^#\/?/,'');if(h&&!h.startsWith('a/')&&D.clients.some(c=>c.id===h))h='a/'+h;const p=h.split('/');const c=p[0]==='a'&&D.clients.find(z=>z.id===p[1]);return{c,tab:c?(p[2]||'overview'):null}}
+function route(){closeDrawer();const{c,tab}=parse();tower(c);if(c){document.body.style.setProperty('--c',col(c));document.body.style.setProperty('--f',ST[HL(c)]||ST.grey);account(c,tab)}else{document.body.style.setProperty('--c','#FF4500');home()}}
+addEventListener('hashchange',()=>{if(D){route();scrollTo(0,0)}});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(D&&window.__charts)window.__charts.forEach(f=>f())},150)});
+
+/* ---------- tower ---------- */
+function gapCell(c){if(!c.target){const p=capp(c);return p?`<span class="${p>103?'dn':''}">${p}%</span><small>cap pace</small>`:`<span style="color:var(--mute)">—</span><small>no goal</small>`}const p=pct(c);if(p==null)return`<span style="color:var(--mute)">—</span><small>no spend yet</small>`;return`<span class="${p<100?'dn':''}">${p}%</span><small>${vc(c)?'target · VC':'of target'}</small>`}
+function tower(sel){const O=order(),g=new Date(D.generated_at),age=(Date.now()-g)/36e5;
+ $('#tower').innerHTML=`<div class="brand"><a href="#/" aria-label="Overview"><img data-src="brand/oxbow_logo_white.png" alt="Oxbow"></a><div class="lap">${esc(D.month_label).toUpperCase().slice(0,3)}<br><b>DAY ${D.day_of_month}/${D.days_in_month}</b></div></div>
+ <a class="trow all ${sel?'':'on'}" href="#/" style="--tc:#FF4500"><span class="pos m">—</span><i class="st"></i><span class="nm x">All accounts</span></a>
+ <div class="thd"><span>WORST FIRST · ${rng().toUpperCase()}</span><span>VS GOAL</span></div>
+ ${O.map((c,i)=>`<a class="trow ${sel&&sel.id===c.id?'on':''}" href="#/a/${c.id}" style="--tc:${col(c)}" title="${esc(c.name)}: ${SL[HL(c)].toLowerCase()}"><span class="pos m" style="color:${ST[HL(c)]}">${i+1}</span><i class="st"></i><span class="nm x">${esc(c.short)}<small>${x2(c.mtd.roas)} · ${$$(c.mtd.spend)}</small></span><span class="gap m">${gapCell(c)}</span></a>`).join('')}
+ <div class="tkey">Order: needs you, then watch, then on track. Inside each, accounts with no target come first, then lowest % of target. No-target accounts show spend pace against their cap. VC = mostly view-credited.<br><a href="${safe(HQ())}" target="_blank" rel="noopener">Notion HQ ↗</a></div>
+ <div class="stamp ${age>30?'stale':''}"><i></i>${age>30?'Not refreshed today · ':''}Numbers through ${md(D.through)}</div>`;
+}
+
+/* ---------- home ---------- */
+function home(){
+ const C=D.clients,S=C.reduce((a,c)=>a+c.mtd.spend,0),R=C.reduce((a,c)=>a+c.mtd.revenue,0),P=C.reduce((a,c)=>a+c.mtd.purchases,0),T=D.today||{},w=order()[0],n=(T.leo||[]).length;
+ document.body.style.setProperty('--f',ST[HL(w)]);
+ const big=n?`${n} move${n===1?'':'s'}<br><span style="font-size:.40em">for you today</span>`:`No moves<br><span style="font-size:.40em">do nothing today</span>`;
+ $('#main').innerHTML=`<div class="fade"><section class="homehero"><div class="ph" data-bg="photos/home.jpg"></div><div class="stripe"></div>
+ <div class="tag">Oxbow USA · ${rng()} · worst first: ${esc(w.name)} (${SL[HL(w)].toLowerCase()})</div>${[0,1].map(k=>`<div class="big x ${k?'cl-b':'cl-a'}">${big}</div>`).join('')}
+ <div class="side"><span>${$$(R)} platform-credited revenue on ${$$(S)} · ${P} sales</span></div></section>
+ <div class="pad">
+ <div class="blk moves"><div><h3 class="x">Your moves</h3><ul>${(T.leo||[]).map(t=>`<li>${lead2(t)}</li>`).join('')||'<li>Nothing today.</li>'}</ul></div><div><h3 class="x">Watch</h3><ul>${(T.watch||[]).map(t=>`<li>${lead2(t)}</li>`).join('')||'<li>Nothing.</li>'}</ul><h3 class="x" style="margin-top:22px">Claude today</h3><ul>${(T.claude||[]).map(t=>`<li>${lead2(t)}</li>`).join('')||'<li>Nothing.</li>'}</ul></div></div>
+ <div class="blk"><div class="h2"><h2 class="x">Against goal</h2><span class="n">ROAS ${rng()} as % of each account's target · click a bar</span></div><div class="chart" id="goal"></div><div class="radio" id="nogoal" style="margin-top:10px"></div>
+ <p class="note">${C.filter(both).map(nm).join(' and ')} add Meta and Google together; each platform credits its own sales, so those can double count. Revenue is what the platforms credit, not Shopify.${C.filter(vc).length?' '+C.filter(vc).map(nm).join(', ')+': mostly view-credited, so '+C.filter(vc).map(c=>$$(c.mtd.revenue)).join(', ')+' of it is the softest number here.':''}</p></div>
+ <div class="blk"><div class="h2"><h2 class="x">On deck</h2></div><div class="radio">${(D.onboarding||[]).map(o=>`<div style="--lc:#8C8A84"><span>ONBOARDING</span><span><b>${esc(o.name)}</b> · ${esc(o.plan)} · ${esc(o.contact)}</span></div>`).join('')}<div style="--lc:#55544F"><span>SALES</span><span>Pipeline parked until GHL is cleaned up.</span></div></div></div>
+ ${foot()}</div></div>`;
+ const draw=()=>goalChart();window.__charts=[draw];draw();
+ $('#nogoal').innerHTML=order().filter(c=>!c.target).map(c=>{const p=capp(c);return `<a href="#/a/${c.id}" style="--lc:${p&&p>103?'#FF4500':'#55544F'}"><span>${esc(c.short)} · NO TARGET</span><span>${p?`Spend pace lands ${$$(c.projected)} against the ${$$(c.cap)} cap (${p}%)${p>103?', over':''}.`:'No ROAS target or budget cap on file yet.'} ROAS so far ${x2(c.mtd.roas)}.</span></a>`}).join('');
+}
+function goalChart(){const box=$('#goal');if(!box)return;const O=order().filter(c=>c.target&&pct(c)!=null),W=Math.max(320,box.clientWidth),narrow=W<640,rowH=narrow?52:58,H=O.length*rowH+34,L=narrow?64:150,RG=narrow?120:220,cap=300,X=v=>L+Math.min(v,cap)/cap*(W-L-RG);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;[0,100,200,300].forEach(v=>s+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H-24}" stroke="${v===100?'#F1EEE6':'#1F1F22'}" stroke-width="${v===100?2:1}"/><text x="${X(v)}" y="${H-6}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${v===100?'goal':v+'%'}</text>`);
+ O.forEach((c,i)=>{const v=pct(c),y=i*rowH+6,bad=v<100,w=X(v)-L,bh=rowH-18;
+  s+=`<a href="#/a/${c.id}"><rect x="0" y="${y-3}" width="${W}" height="${rowH-6}" fill="transparent"/><text x="${L-12}" y="${y+bh/2+7}" text-anchor="end" font-family="Archivo" font-style="italic" font-weight="900" font-stretch="125%" font-size="${narrow?17:22}" fill="${col(c)}">${esc(c.short)}</text>
+  <polygon points="${L},${y} ${L+w},${y} ${L+w-9},${y+bh} ${L},${y+bh}" fill="${bad?'#FF4500':col(c)}"/>${v>cap?`<text x="${X(cap)-14}" y="${y+bh/2+5}" text-anchor="end" font-family="JetBrains Mono" font-weight="800" font-size="13" fill="#0B0B0C">→</text>`:''}
+  <text x="${X(Math.min(v,cap))+10}" y="${y+bh/2+5}" font-family="JetBrains Mono" font-weight="800" font-size="${narrow?13:15}" fill="#F1EEE6">${v}%${narrow?'':` <tspan fill="#8C8A84" font-weight="400" font-size="12">${c.mtd.roas.toFixed(2)}x of ${c.target}x${vc(c)?' · view-credited':''}</tspan>`}</text></a>`});
+ box.innerHTML=s+'</svg>';
+}
+function foot(){return `<div class="foot">Numbers: ${esc(D.sources)} Approve ads and plans in <a href="${safe(HQ())}" target="_blank" rel="noopener">Notion</a>. Check tasks off in Asana.</div>`}
+
+/* ---------- account ---------- */
+function account(c,tab){
+ const m=c.mtd,A=c.ads,n=A.live.length+A.works.length+A.off.length,late=c.tasks.filter(t=>t.overdue).length;
+ const tg=c.target?(pct(c)==null?`· no spend yet vs the ${c.target}x target`:`= ${pct(c)}% of the ${c.target}x target`):'· no target on file';
+ $('#main').innerHTML=`<div class="fade"><section class="hero"><div class="field"></div><div class="ph" data-bg="${esc('photos/'+c.id+'.jpg')}"></div>
+ <div class="tag">${esc(c.name)} · ${SL[HL(c)]} · ROAS ${rng()} ${tg}${both(c)?' · Meta + Google':''}</div>
+ ${[0,1].map(k=>`<div class="big x ${k?'cl-b':'cl-a'}">${m.roas==null?'—':m.roas.toFixed(2)}<i>x</i></div>`).join('')}
+ <div class="side">${c.meta_act?`<a target="_blank" rel="noopener" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${encodeURIComponent(c.meta_act)}">Ads Manager ↗</a>`:''}${c.asana?`<a target="_blank" rel="noopener" href="${safe(c.asana)}">Asana ↗</a>`:''}${c.notion?`<a target="_blank" rel="noopener" href="${safe(c.notion)}">Notion ↗</a>`:''}</div></section>
+ <div class="verdict"><span class="flag" style="background:${ST[HL(c)]}">${SL[HL(c)]}</span><p>${esc(lead(c))}<span>${esc(c.why)}</span></p></div>
+ <nav class="tabs">${[['overview','Overview',''],['analytics','Analytics',''],['ads','Ad board',n],['tasks','Tasks',c.tasks.length]].map(([k,l,s])=>`<a href="#/a/${c.id}${k==='overview'?'':'/'+k}" class="${tab===k?'on':''}">${l}${s!==''?`<sup class="${k==='tasks'&&late?'hot':''}">${s}</sup>`:''}</a>`).join('')}</nav>
+ <div class="pad" id="tab"></div></div>`;
+ window.__charts=[];
+ ({overview,analytics,ads:board,tasks}[tab]||overview)(c);
+ $('#tab').insertAdjacentHTML('beforeend',foot());
+}
+
+/* overview */
+function overview(c){const m=c.mtd;
+ $('#tab').innerHTML=`<div class="blk split"><div><div class="h2"><h2 class="x">What needs you</h2></div><div class="radio">${(c.needs||[]).map(n=>`<div style="--lc:${n.level==='red'?'#FF4500':n.level==='amber'?'#FFC233':'#55544F'}"><span>${n.level==='red'?'ACT':n.level==='amber'?'WATCH':'NOTE'}</span><span>${esc(n.text)}</span></div>`).join('')||'<div style="--lc:#55544F"><span>NOTE</span><span>Nothing. Do nothing.</span></div>'}</div></div>
+ <div class="read"><div><label>Spent · ${rng()}</label><b>${$$(m.spend)}</b><em>${c.cap?'lands '+$$(c.projected)+' of '+$$(c.cap)+' ('+capp(c)+'%)':'no cap on file'}</em></div><div><label>Revenue · ${rng()}</label><b style="color:var(--c)">${$$(m.revenue)}</b><em>${m.purchases} sales · ${$$(m.cpa,2)} each</em></div><div><label>Last 7 days</label><b>${x2(c.last7.roas)}</b><em>prior 7 days ${x2(c.prev7.roas)}</em></div></div></div>
+ <div class="blk"><div class="h2"><h2 class="x">Day by day</h2><div class="ctrls"><div class="seg" id="met"><button class="on" data-m="roas">ROAS</button><button data-m="rev">Revenue</button><button data-m="sales">Sales</button><button data-m="spend">Spend</button></div><div class="seg" id="rng"><button data-n="14">14 days</button><button class="on" data-n="30">30 days</button></div></div></div><div class="chart" id="daily"></div>
+ <p class="note">${c.target?`Orange bars missed the ${c.target}x target. `:''}${both(c)?'Meta + Google combined. ':''}Hover or tap a day for its numbers.</p></div>
+ <div class="blk"><div class="h2"><h2 class="x">Top live ads</h2><a class="n more-link" href="#/a/${c.id}/ads">Open the ad board →</a></div><div class="strip">${[...c.ads.live].sort((a,b)=>(b.spend||0)-(a.spend||0)).slice(0,6).map(a=>card(c,a)).join('')||'<div class="empty">No live ads.</div>'}</div><p class="note">By spend, ${rng()}, Meta. Click an ad for detail.</p></div>`;
+ let met='roas',n=30;const draw=()=>dailyChart(c,met,n);window.__charts.push(draw);draw();
+ segs('#met',b=>{met=b.dataset.m;draw()});segs('#rng',b=>{n=+b.dataset.n;draw()});bindCards(c);
+}
+function segs(sel,fn){$(sel).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(sel).querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));fn(b)}}
+function dailyChart(c,met,n){const box=$('#daily');if(!box)return;let d=c.daily.slice(-n);if(!d.length){box.innerHTML='<div class="empty">No daily numbers yet.</div>';return}const f=d.findIndex(r=>sp(r)>0);if(f>0)d=d.slice(f);
+ const W=Math.max(320,box.clientWidth),narrow=W<640,H=narrow?230:300,L=narrow?44:56,R=12,T=14,B=28,bw=(W-L-R)/d.length;
+ const val=r=>met==='rev'?r.revenue:met==='spend'?sp(r):met==='roas'?(sp(r)?r.revenue/sp(r):null):r.purchases;
+ const mx=nice(Math.max(...d.map(r=>val(r)||0),met==='roas'?(c.target||0):0,met==='sales'?4:0)*1.05),X=i=>L+i*bw+bw/2,Y=v=>H-B-v/mx*(H-T-B);
+ const lab=v=>met==='rev'||met==='spend'?fm(v):met==='roas'?(+v.toFixed(1))+'x':Math.round(v);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+ for(let i=0;i<=4;i++){const v=mx*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1F1F22"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${lab(v)}</text>`}
+ d.forEach((r,i)=>{const v=val(r);if(v==null)return;const miss=met==='roas'&&c.target&&v<c.target;s+=`<rect x="${L+i*bw+Math.min(2,bw*.15)}" y="${Y(v)}" width="${Math.max(1,bw-Math.min(4,bw*.3))}" height="${H-B-Y(v)}" fill="${miss?'#FF4500':met==='spend'?'#F1EEE6':'var(--c)'}" opacity="${met==='spend'?.55:1}"/>`});
+ if(met==='roas'&&c.target)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(c.target)}" y2="${Y(c.target)}" stroke="#F1EEE6" stroke-width="1.5" stroke-dasharray="8 6"/><text x="${L+6}" y="${Y(c.target)-6}" font-family="JetBrains Mono" font-size="11" fill="#F1EEE6">target ${c.target}x</text>`;
+ const step=narrow?(d.length>20?10:4):(d.length>20?5:2);d.forEach((r,i)=>{if(i%step===0)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${md(r.date)}</text>`});
+ s+=`<line class="xh" y1="${T}" y2="${H-B}" stroke="#F1EEE6" stroke-opacity=".6" style="display:none"/></svg>`;box.innerHTML=s;
+ hover(box,W,d.length,i=>X(i),i=>{const z=d[i],S=sp(z);return`<b>${wd(z.date)} ${md(z.date)}</b><br>Spend ${$$(S,2)}${z.google_spend?` <span style="color:#8C8A84">(Google ${$$(z.google_spend,2)})</span>`:''}<br>Revenue ${$$(z.revenue,2)}<br>Sales ${z.purchases}<br>ROAS ${S?(z.revenue/S).toFixed(2)+'x':'—'}`},px=>Math.floor((px-L)/bw));
+}
+function hover(box,W,n,X,html,idx){const svg=box.querySelector('svg'),ro=document.createElement('div');ro.className='ro';box.appendChild(ro);const xh=svg.querySelector('.xh');
+ const mv=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(n-1,idx(px)));if(xh){xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.style.display='block'}ro.innerHTML=html(i);ro.style.display='block';const bx=X(i)/W*r.width;ro.style.left=(bx+ro.offsetWidth+20>r.width?Math.max(0,bx-ro.offsetWidth-14):bx+14)+'px';ro.style.top='4px'};
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',()=>{ro.style.display='none';if(xh)xh.style.display='none'})}
+
+/* analytics */
+function analytics(c){const L7=c.last7,P7=c.prev7,t=new Date(D.through+'T12:00'),dd=k=>md(new Date(t-k*864e5).toISOString().slice(0,10));
+ const row=(lab,a,b,f,inv)=>{const ch=a!=null&&b?((a-b)/Math.abs(b)*100):null,bad=ch!=null&&Math.abs(ch)>=2&&(inv?ch>0:ch<0);return`<tr><td>${lab}</td><td>${f(b)}</td><td>${f(a)}</td><td class="${bad?'bad':''}">${ch==null?'—':Math.abs(ch)<2?'flat':(ch>0?'▲ ':'▼ ')+Math.abs(ch).toFixed(0)+'%'}</td></tr>`};
+ $('#tab').innerHTML=`<div class="blk"><div class="h2"><h2 class="x">${c.target?'Revenue vs what the target needs':'Revenue vs spend'}</h2><span class="n">running totals, ${esc(D.month_label)}</span></div><div class="chart" id="race"></div><p class="note" id="racenote"></p></div>
+ <div class="blk two"><div><div class="h2"><h2 class="x">Pacing</h2><span class="n">spend running total vs budget</span></div><div class="chart" id="pace"></div><p class="note">${c.proj_basis==='daily run'?'Projection: '+esc(c.projected_note||'from the daily run'):"Projection: spend so far plus the last 7 days' average for the rest of the month"}.${c.cap?(c.cap_note?' Budget: '+esc(c.cap_note):''):' No budget cap on file.'}</p></div>
+ <div><div class="h2"><h2 class="x">This week vs last</h2></div><div class="boxwrap"><table class="box"><tr><th></th><th>${dd(13)}–${dd(7)}</th><th>${dd(6)}–${dd(0)}</th><th>Change</th></tr>${row('Spend',L7.spend,P7.spend,v=>$$(v),true)}${row('Revenue',L7.revenue,P7.revenue,v=>$$(v))}${row('Sales',L7.purchases,P7.purchases,v=>v??'—')}${row('ROAS',L7.roas,P7.roas,x2)}${row('Cost per sale',L7.cpa,P7.cpa,v=>$$(v,2),true)}</table></div><p class="note">Orange = moved the wrong way. ${both(c)?'Meta + Google combined.':''}</p></div></div>
+ <div class="blk"><div class="h2"><h2 class="x">Every ad that spent</h2><span class="n">Meta ads, ${rng()} · across = spend · up = ROAS · size = sales · click a dot</span></div><div class="chart" id="shot"></div></div>
+ ${both(c)?`<div class="blk"><div class="h2"><h2 class="x">Meta vs Google</h2><span class="n">share of each, ${rng()}</span></div><div id="split"></div></div>`:''}`;
+ const d1=()=>race(c),d2=()=>pace(c),d3=()=>shot(c);window.__charts.push(d1,d2,d3);d1();d2();d3();if(both(c))split(c);
+}
+function cum(c){let a=0,b=0;const t=c.target||1;return c.daily.filter(r=>r.date.slice(0,7)===D.through.slice(0,7)).map(r=>{a+=sp(r);b+=r.revenue;return{d:r.date,s:a,n:a*t,r:b}})}
+function race(c){const box=$('#race');if(!box)return;const k=cum(c);if(!k.length){box.innerHTML='<div class="empty">No days this month yet.</div>';$('#racenote').textContent='';return}const W=Math.max(320,box.clientWidth),narrow=W<640,H=narrow?210:250,L=narrow?44:56,R=narrow?90:150,T=14,B=26;
+ const mx=nice(Math.max(...k.map(z=>Math.max(z.n,z.r)))*1.05),X=i=>L+i/(k.length-1||1)*(W-L-R),Y=v=>H-B-v/mx*(H-T-B),last=k[k.length-1],ahead=last.r>=last.n,lc=ahead?'var(--c)':'#FF4500';
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;for(let i=0;i<=4;i++){const v=mx*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1F1F22"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${fm(v)}</text>`}
+ s+=`<polyline points="${k.map((z,i)=>X(i)+','+Y(z.n)).join(' ')}" fill="none" stroke="#F1EEE6" stroke-width="2.5" stroke-dasharray="7 5"/><polyline points="${k.map((z,i)=>X(i)+','+Y(z.r)).join(' ')}" fill="none" stroke="${lc}" stroke-width="4" stroke-linejoin="round"/>`;
+ const close=Math.abs(Y(last.n)-Y(last.r))<18;s+=`<text x="${X(k.length-1)+10}" y="${Y(last.r)+(close&&last.r<last.n?16:5)}" font-family="JetBrains Mono" font-weight="800" font-size="13" fill="${lc}">${fm(last.r)} made</text><text x="${X(k.length-1)+10}" y="${Y(last.n)+(close?(last.n>last.r?-10:18):5)}" font-family="JetBrains Mono" font-size="12" fill="#F1EEE6">${fm(last.n)} ${c.target?'needed':'spent'}</text>`;
+ s+=`<text x="${L}" y="${H-6}" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${md(k[0].d)}</text><text x="${X(k.length-1)}" y="${H-6}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${md(last.d)}</text><line class="xh" y1="${T}" y2="${H-B}" stroke="#F1EEE6" stroke-opacity=".6" style="display:none"/></svg>`;
+ box.innerHTML=s;hover(box,W,k.length,X,i=>`<b>Through ${md(k[i].d)}</b><br>Revenue ${$$(k[i].r)}<br>Spend ${$$(k[i].s)}${c.target?`<br>Target needs ${$$(k[i].n)}`:''}`,px=>Math.round((px-L)/((W-L-R)/(k.length-1||1))));
+ $('#racenote').textContent=`${ahead?'Ahead':'Behind'}: solid line = revenue, dashed = ${c.target?'spend × '+c.target+' (what the target needs)':'spend (break-even)'}.${both(c)?' Meta + Google combined; each credits its own sales, so this can double count.':''}`;
+}
+function pace(c){const box=$('#pace');if(!box)return;const k=cum(c);if(!k.length){box.innerHTML='<div class="empty">No days this month yet.</div>';return}const dim=D.days_in_month,W=Math.max(300,box.clientWidth),H=250,L=52,R=14,T=16,B=28,cap=c.cap;
+ const mx=nice(Math.max(cap||0,c.projected,k[k.length-1].s)*1.05),X=i=>L+i/(dim-1)*(W-L-R),Y=v=>H-B-v/mx*(H-T-B),last=k.length-1,over=cap&&c.projected>cap*1.03;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;for(let i=0;i<=4;i++){const v=mx*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1F1F22"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${fm(v)}</text>`}
+ if(cap)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(cap)}" y2="${Y(cap)}" stroke="#FF4500" stroke-width="2" stroke-dasharray="7 5"/><text x="${L+6}" y="${Y(cap)-7}" font-family="JetBrains Mono" font-size="11" fill="#FF4500">budget ${$$(cap)}</text>`;
+ s+=`<polyline points="${k.map((z,i)=>X(i)+','+Y(z.s)).join(' ')}" fill="none" stroke="#F1EEE6" stroke-width="3.5"/><line x1="${X(last)}" y1="${Y(k[last].s)}" x2="${X(dim-1)}" y2="${Y(c.projected)}" stroke="#F1EEE6" stroke-opacity=".45" stroke-width="3" stroke-dasharray="3 6"/>`;
+ s+=`<circle cx="${X(dim-1)}" cy="${Y(c.projected)}" r="6" fill="${over?'#FF4500':'var(--c)'}"/><text x="${X(dim-1)-10}" y="${Y(c.projected)+(Y(c.projected)<44?20:-12)}" text-anchor="end" font-family="JetBrains Mono" font-weight="800" font-size="12" fill="${over?'#FF4500':'#F1EEE6'}">lands ${$$(c.projected)}</text>`;
+ s+=`<circle cx="${X(last)}" cy="${Y(k[last].s)}" r="5" fill="#F1EEE6"/><text x="${X(last)+8}" y="${Y(k[last].s)+18}" font-family="JetBrains Mono" font-size="12" fill="#F1EEE6">${$$(k[last].s)} through ${md(k[last].d)}</text>`;
+ s+=`<text x="${L}" y="${H-8}" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${md(k[0].d)}</text><text x="${W-R}" y="${H-8}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">month end</text></svg>`;box.innerHTML=s;
+}
+function shot(c){const box=$('#shot');if(!box)return;const ads=[...c.ads.live,...c.ads.off].filter(a=>a.spend>0);if(!ads.length){box.innerHTML='<div class="empty">No ad spend this month.</div>';return}
+ const W=Math.max(320,box.clientWidth),narrow=W<640,H=narrow?280:340,L=48,R=14,T=18,B=34,t=c.target;
+ const mxS=nice(Math.max(...ads.map(a=>a.spend))*1.05),rmx=nice(Math.min(Math.max(...ads.map(a=>a.roas||0),t?t*1.5:1)*1.08,t?t*4:40)),X=v=>L+v/mxS*(W-L-R),Y=v=>H-B-Math.min(v,rmx)/rmx*(H-T-B),mp=Math.max(...ads.map(a=>a.purchases||0),1);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;for(let i=0;i<=4;i++){const v=rmx*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1F1F22"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${+v.toFixed(1)}x</text>`;const sv=mxS*i/4;s+=`<text x="${X(sv)}" y="${H-12}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${fm(sv)}</text>`}
+ if(t)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#F1EEE6" stroke-dasharray="7 5"/><text x="${L+6}" y="${Y(t)-6}" font-family="JetBrains Mono" font-size="11" fill="#F1EEE6">target ${t}x</text>`;
+ const top=[...ads].sort((a,b)=>b.spend-a.spend).slice(0,narrow?2:3).map(a=>a.key);
+ ads.sort((a,b)=>(b.purchases||0)-(a.purchases||0)).forEach(a=>{const ro=a.roas||0,r=5+Math.sqrt((a.purchases||0)/mp)*(narrow?11:16),early=a.spend<20,bad=!early&&t&&ro<t,off=a.lane==='off',cx=X(a.spend),cy=Y(ro),flip=cx>W-170;
+  s+=`<g class="dot" data-k="${esc(a.key)}" tabindex="0" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${early?'#55544F':bad?'#FF4500':'var(--c)'}" fill-opacity="${off?.3:.9}" stroke="${off?'#8C8A84':'#0B0B0C'}" stroke-width="1.5"/>${top.includes(a.key)?`<text x="${flip?cx-r-6:cx+r+6}" y="${cy+4}" text-anchor="${flip?'end':'start'}" font-family="Archivo" font-weight="700" font-size="11.5" fill="#F1EEE6">${esc(pretty(a.name).slice(0,24))}</text>`:''}${ro>rmx?`<text x="${cx}" y="${cy-r-5}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="var(--c)">↑${ro.toFixed(0)}x</text>`:''}<title>${esc(pretty(a.name))}: ${$$(a.spend)} · ${a.purchases||0} sales · ${x2(a.roas)}${off?' (off now)':''}</title></g>`});
+ box.innerHTML=s+'</svg>'+`<p class="note">${t?'Colour = at or above target, orange = below, ':''}grey = under $20 spent, too early to judge. Faded = turned off now.</p>`;
+ box.querySelectorAll('.dot').forEach(g=>{g.onclick=()=>openAd(c,g.dataset.k);g.onkeydown=e=>{if(e.key==='Enter')openAd(c,g.dataset.k)}});
+}
+function split(c){const m=c.mtd;const row=(lab,a,b)=>{const tt=a+b||1,pa=a/tt*100;return `<div class="srow"><span class="lab">${lab}</span><div class="bar"><div style="width:${pa}%;background:#F1EEE6">${pa>=12?'Meta '+pa.toFixed(0)+'%':''}</div><div style="width:${100-pa}%;background:#5FD3FF">${100-pa>=12?'Google '+(100-pa).toFixed(0)+'%':''}</div></div><span class="v">${$$(a)} · <span style="color:#5FD3FF">${$$(b)}</span></span></div>`};
+ $('#split').innerHTML=row('Spend',m.meta,m.google)+row('Revenue',m.meta_rev,m.google_rev)+`<p class="note">ROAS: Meta ${x2(m.meta?m.meta_rev/m.meta:null)} · Google ${x2(m.google?m.google_rev/m.google:null)}. Each platform credits its own sales, so the two can overlap.</p>`}
+
+/* ad board */
+function card(c,a){const t=c.target,ro=a.roas,early=!a.spend||a.spend<20,bad=!early&&t&&ro!=null&&ro<t;
+ const tag=a.lane==='works'?`<span class="rs na">${esc(String(a.status).toLowerCase())}</span>`:a.lane==='off'&&early?'':early?`<span class="rs na">${a.spend?'early':'no spend'}</span>`:ro==null?`<span class="rs na">no ROAS</span>`:`<span class="rs ${bad?'bad':''}">${ro.toFixed(1)}x</span>`;
+ return `<button class="card" data-k="${esc(a.key)}"><div class="im" ${a.thumb?`data-bg="${esc(a.thumb)}"`:''}>${a.thumb?'':`<div class="ph">${a.format==='Catalog'?'Catalog<small>product feed, Meta builds it</small>':esc(a.format)+'<small>no preview on file</small>'}</div>`}<span class="fmt">${esc(a.format)}</span>${tag}
+ <div class="ov">${a.spend!=null?`${rng()}<br>${$$(a.spend,2)} spent<br>${a.purchases||0} sales${a.cpa?' · '+$$(a.cpa,2)+' each':''}<br>${$$(a.revenue,2)} revenue`:esc(a.note||a.status)}</div></div>
+ <div class="cap">${esc(pretty(a.name))}</div><div class="mt">${a.lane==='works'?esc(a.note||''):esc(a.adset||'')}</div></button>`}
+function bindCards(c){$a('.card[data-k]').forEach(b=>b.onclick=()=>openAd(c,b.dataset.k))}
+function board(c){
+ const lanes=[['live','Live','active on platform','var(--c)'],['works','In the works','drafts · revising · ready','#FFC233'],['off','Off · not launched','paused · scrapped','#55544F']];
+ $('#tab').innerHTML=`<div class="boardtools"><div class="ctrls"><div class="seg" id="fmt"><button data-f="" class="on">All</button><button data-f="Static">Static</button><button data-f="Video">Video</button><button data-f="Carousel">Carousel</button><button data-f="Catalog">Catalog</button></div><div class="seg" id="srt"><button data-s="spend" class="on">Top spend</button><button data-s="roas">Best ROAS</button><button data-s="new">Newest</button></div></div><span class="note" style="margin:0">Approve or ask for changes on the card in <a href="${safe(c.notion||ADS_DB())}" target="_blank" rel="noopener">Notion ↗</a></span></div>
+ <div class="lanes">${lanes.map(([k,t,s,lc])=>`<section class="lane ${k}" style="--lc:${lc}"><h3 class="x"><span style="font:inherit;color:var(--bone)">${t}<small>${s}</small></span><span id="cnt-${k}"></span></h3><div class="plates" id="ln-${k}"></div></section>`).join('')}</div>
+ <p class="note">Numbers are ${rng()}, Meta credited. ROAS is judged once an ad has spent $20.</p>`;
+ let f='',so='spend';const key=c.id;openLanes[key]=openLanes[key]||{};
+ const draw=()=>{lanes.forEach(([k])=>{let L=c.ads[k].filter(a=>!f||a.format===f);
+  L=[...L].sort(so==='roas'?(a,b)=>(b.spend>=20?b.roas||0:-1)-(a.spend>=20?a.roas||0:-1):so==='new'?(a,b)=>(b.created||'').localeCompare(a.created||''):(a,b)=>(b.spend||0)-(a.spend||0));
+  const lim=openLanes[key][k]?999:(k==='live'?9:6);$('#cnt-'+k).textContent=L.length;
+  $('#ln-'+k).innerHTML=(L.slice(0,lim).map(a=>card(c,a)).join('')+(L.length>lim?`<button class="morebtn" data-m="${k}">Show ${L.length-lim} more</button>`:''))||`<div class="empty">${k==='works'?'Nothing in the works. New builds land here.':'Nothing here.'}</div>`});
+  $a('.morebtn').forEach(b=>b.onclick=()=>{openLanes[key][b.dataset.m]=1;draw()});bindCards(c)};
+ draw();segs('#fmt',b=>{f=b.dataset.f;draw()});segs('#srt',b=>{so=b.dataset.s;draw()});
+}
+let lastFocus=null;function openAd(c,k){lastFocus=document.activeElement;const a=[...c.ads.live,...c.ads.works,...c.ads.off].find(z=>z.key===k);if(!a)return;const isMeta=/^\d+$/.test(a.key)&&c.meta_act;const bad=c.target&&a.spend>=20&&a.roas<c.target;
+ $('#drawer').innerHTML=`<button class="xbtn" aria-label="Close" onclick="closeDrawer()">×</button><div class="kick">${esc(c.name)} · ${a.lane==='live'?'Live':a.lane==='works'?'In the works':'Off'} · ${esc(a.format)}</div><h3 class="x">${esc(pretty(a.name))}</h3>
+ ${a.thumb?`<img data-src="${esc(a.thumb)}" alt="">`:`<div class="empty" style="border:1px dashed var(--dim);padding:40px;text-align:center">No preview on file</div>`}
+ ${a.spend!=null?`<div class="note" style="text-transform:uppercase;margin-top:16px">${rng()} · Meta credited</div><div class="kv"><div><label>Spent</label><b>${$$(a.spend)}</b></div><div><label>Sales</label><b>${a.purchases||0}</b></div><div><label>ROAS</label><b style="color:${a.spend<20?'#8C8A84':bad?'#FF4500':'var(--c)'}">${x2(a.roas)}</b></div></div>`:''}
+ <div class="fine">${a.adset?'Ad set: '+esc(a.adset)+'<br>':''}${a.created?'Created '+md(a.created)+'<br>':''}${a.note?esc(a.note)+'<br>':''}${esc(a.name)}</div>
+ ${isMeta?`<a class="btn" target="_blank" rel="noopener" href="https://adsmanager.facebook.com/adsmanager/manage/ads?act=${encodeURIComponent(c.meta_act)}&selected_ad_ids=${encodeURIComponent(a.key)}">Open in Ads Manager ↗</a>`:''}${a.notion?`<a class="btn" target="_blank" rel="noopener" href="${safe(a.notion)}">Approve or comment in Notion ↗</a>`:''}`;
+ $('#drawer').classList.add('on');$('#drawer').removeAttribute('inert');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');$('#drawer .xbtn').focus()}
+function closeDrawer(){const d=$('#drawer');if(!d.classList.contains('on'))return;d.classList.remove('on');d.setAttribute('inert','');d.setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+$('#scrim').onclick=closeDrawer;addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+/* tasks */
+function tasks(c){const row=t=>`<a href="${safe(t.link)}" target="_blank" rel="noopener" style="--lc:${t.overdue?'#FF4500':'#55544F'}"><span>${t.due?(t.overdue?'LATE · ':'')+md(t.due).toUpperCase():'NO DATE'}</span><span>${esc(t.task)}<br><span class="m" style="font-size:11px;color:#8C8A84;text-transform:uppercase">${esc(t.type)}</span></span></a>`;
+ const Lo=c.tasks.filter(t=>t.owner==='Leo'),Cl=c.tasks.filter(t=>t.owner!=='Leo');
+ $('#tab').innerHTML=`<div class="tcols"><div><div class="h2"><h2 class="x">You</h2><span class="n">${Lo.length} open</span></div><div class="radio">${Lo.map(row).join('')||'<div style="--lc:#55544F"><span>—</span><span>Nothing open.</span></div>'}</div></div><div><div class="h2"><h2 class="x">Claude</h2><span class="n">${Cl.length} open</span></div><div class="radio">${Cl.map(row).join('')||'<div style="--lc:#55544F"><span>—</span><span>Nothing open.</span></div>'}</div></div></div><p class="note">Open items on your Asana board. Click one to open it in Asana and check it off there. This list follows the next morning.</p>`}
+
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(load);
+</script></body></html>

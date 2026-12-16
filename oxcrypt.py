@@ -5,7 +5,7 @@ Everything private (numbers, images, source files) is stored as AES-256-GCM ciph
 where <name> is derived from the access key, so the repo shows no client names, numbers or images.
 The browser page (index.html) derives the same key with PBKDF2 and decrypts in the visitor's browser.
 
-  python3 oxcrypt.py web   KEY SITE_DIR OUT_DIR   encrypt data.json + thumbs/ photos/ brand/ into OUT_DIR/a/
+  python3 oxcrypt.py web   KEY SITE_DIR OUT_DIR   encrypt data.json + any new thumbs/ photos/ brand/ into OUT_DIR/a/
   python3 oxcrypt.py data  KEY SITE_DIR OUT_DIR   encrypt only data.json (the daily refresh)
   python3 oxcrypt.py src   KEY SITE_DIR OUT_DIR   encrypt the source bundle (csv, tsv, config, scripts, README)
   python3 oxcrypt.py unsrc KEY ENC_FILE DEST_DIR  decrypt a source bundle into DEST_DIR
@@ -39,9 +39,11 @@ def dec(raw, text):
     return AESGCM(raw).decrypt(b[:12], b[12:], None)
 
 
-def put(raw, out, path, data):
+def put(raw, out, path, data, skip=False):
     os.makedirs(os.path.join(out, 'a'), exist_ok=True)
     fn = os.path.join(out, 'a', name(raw, path) + '.txt')
+    if skip and os.path.exists(fn):
+        return None
     open(fn, 'w').write(enc(raw, data))
     return fn
 
@@ -66,8 +68,8 @@ def main():
         if cmd == 'web':
             n = 0
             for rel, full in assets(site):
-                put(raw, out, rel, open(full, 'rb').read()); n += 1
-            print(n, 'assets')
+                if put(raw, out, rel, open(full, 'rb').read(), skip='--force' not in sys.argv): n += 1
+            print(n, 'new assets (existing ones kept; add --force to redo all)')
         return
     if cmd == 'src':
         site, out = sys.argv[3], sys.argv[4]

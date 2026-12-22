@@ -17,7 +17,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 SALT = b'oxbow-command/v1'
 ITER = 200000
-SRC_FILES = ['meta.csv', 'google.csv', 'ads.tsv', 'tasks.tsv', 'config.json', 'build_data.py', 'make_thumbs.py',
+SRC_FILES = ['meta.csv', 'google.csv', 'ads.tsv', 'tasks.tsv', 'config.json', 'email.json', 'build_data.py', 'make_thumbs.py',
              'oxcrypt.py', 'README.md', 'thumbs/thumbs.tsv']
 
 

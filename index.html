@@ -109,6 +109,8 @@ main{min-width:0}
 .box td{padding:12px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}
 .box td:first-child{font:italic 900 15px Archivo;font-stretch:115%;text-transform:uppercase}
 .box .bad{color:var(--blaze)}
+.box.chan td b{font-weight:800}.box.chan .gl{border-left:1px solid var(--ln)}.box.chan tr.grp th{border-bottom:0;padding-bottom:4px;color:var(--bone)}.box.chan tr.tot td{border-top:2px solid var(--bone);border-bottom:0}.box a:hover{color:var(--amber)}
+.read.four{display:grid;grid-template-columns:repeat(4,1fr)}.read.four>div{border-bottom:0;border-right:1px solid var(--ln)}.read.four>div:last-child{border-right:0}
 /* split bars */
 .srow{display:grid;grid-template-columns:110px 1fr 190px;gap:16px;align-items:center;margin-bottom:12px}
 .srow .lab{font:700 11px 'JetBrains Mono';color:var(--mute);text-transform:uppercase}
@@ -179,6 +181,7 @@ main{min-width:0}
  .radio>div,.radio>a{grid-template-columns:84px 1fr}.radio>div>span:last-child,.radio>a>span:last-child{font-size:14.5px}
  .lane .plates,.lane:not(.live) .plates,.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.box td,.box th{padding:10px 5px;font-size:12px}.box td:first-child{font-size:12.5px}
  .srow{grid-template-columns:1fr;gap:6px}
+ .read.four{grid-template-columns:1fr 1fr}.read.four>div:nth-child(2){border-right:0}.read.four>div:nth-child(-n+2){border-bottom:1px solid var(--ln)}.read.four b{font-size:30px}
  .h2 h2{font-size:21px}
 }
 </style></head><body>
@@ -256,11 +259,20 @@ function home(){
  <div class="blk moves"><div><h3 class="x">Your moves</h3><ul>${(T.leo||[]).map(t=>`<li>${lead2(t)}</li>`).join('')||'<li>Nothing today.</li>'}</ul></div><div><h3 class="x">Watch</h3><ul>${(T.watch||[]).map(t=>`<li>${lead2(t)}</li>`).join('')||'<li>Nothing.</li>'}</ul><h3 class="x" style="margin-top:22px">Claude today</h3><ul>${(T.claude||[]).map(t=>`<li>${lead2(t)}</li>`).join('')||'<li>Nothing.</li>'}</ul></div></div>
  <div class="blk"><div class="h2"><h2 class="x">Against goal</h2><span class="n">ROAS ${rng()} as % of each account's target · click a bar</span></div><div class="chart" id="goal"></div><div class="radio" id="nogoal" style="margin-top:10px"></div>
  <p class="note">${C.filter(both).map(nm).join(' and ')} add Meta and Google together; each platform credits its own sales, so those can double count. Revenue is what the platforms credit, not Shopify.${C.filter(vc).length?' '+C.filter(vc).map(nm).join(', ')+': mostly view-credited, so '+C.filter(vc).map(c=>$$(c.mtd.revenue)).join(', ')+' of it is the softest number here.':''}</p></div>
+ <div class="blk"><div class="h2"><h2 class="x">Every channel</h2><span class="n">${rng()} · Meta, Google and email side by side</span></div>${chanTable()}</div>
  <div class="blk"><div class="h2"><h2 class="x">On deck</h2></div><div class="radio">${(D.onboarding||[]).map(o=>`<div style="--lc:#8C8A84"><span>ONBOARDING</span><span><b>${esc(o.name)}</b> · ${esc(o.plan)} · ${esc(o.contact)}</span></div>`).join('')}<div style="--lc:#55544F"><span>SALES</span><span>Pipeline parked until GHL is cleaned up.</span></div></div></div>
  ${foot()}</div></div>`;
  const draw=()=>goalChart();window.__charts=[draw];draw();
  $('#nogoal').innerHTML=order().filter(c=>!c.target).map(c=>{const p=capp(c);return `<a href="#/a/${c.id}" style="--lc:${p&&p>103?'#FF4500':'#55544F'}"><span>${esc(c.short)} · NO TARGET</span><span>${p?`Spend pace lands ${$$(c.projected)} against the ${$$(c.cap)} cap (${p}%)${p>103?', over':''}.`:'No ROAS target or budget cap on file yet.'} ROAS so far ${x2(c.mtd.roas)}.</span></a>`}).join('');
 }
+const hasCh=(c,k)=>(c.channels||[]).includes(k);
+function chanTable(){const C=order(),na='<span style="color:#55544F">—</span>',ro=(r,s)=>s>0?x2(r/s):na;const t={m:0,mp:0,mr:0,g:0,gp:0,gr:0,e:0,er:0};
+ const rows=C.map(c=>{const m=c.mtd,g=hasCh(c,'Google'),e=c.email;t.m+=m.meta;t.mp+=m.meta_pur;t.mr+=m.meta_rev;if(g){t.g+=m.google;t.gp+=m.google_pur;t.gr+=m.google_rev}if(e){t.e+=e.orders;t.er+=e.revenue}
+  return `<tr><td><a href="#/a/${c.id}" style="color:${col(c)}">${esc(c.short)}</a></td><td class="gl">${$$(m.meta)}</td><td>${m.meta_pur}</td><td>${$$(m.meta_rev)}</td><td><b>${ro(m.meta_rev,m.meta)}</b></td><td class="gl">${g?$$(m.google):na}</td><td>${g?m.google_pur:na}</td><td>${g?$$(m.google_rev):na}</td><td><b>${g?ro(m.google_rev,m.google):na}</b></td><td class="gl">${e?`<a href="#/a/${c.id}/email">${e.delivered}</a>`:na}</td><td>${e?e.orders:na}</td><td>${e?$$(e.revenue):na}</td></tr>`}).join('');
+ const ec=C.filter(c=>c.email&&c.email.caution);
+ return `<div class="boxwrap"><table class="box chan"><tr class="grp"><th></th><th class="gl" colspan="4" style="text-align:center">Meta</th><th class="gl" colspan="4" style="text-align:center">Google</th><th class="gl" colspan="3" style="text-align:center">Email</th></tr><tr><th>Account</th><th class="gl">Spent</th><th>Sales</th><th>Revenue</th><th>ROAS</th><th class="gl">Spent</th><th>Sales</th><th>Revenue</th><th>ROAS</th><th class="gl">Delivered</th><th>Orders</th><th>Revenue</th></tr>${rows}
+ <tr class="tot"><td>All</td><td class="gl">${$$(t.m)}</td><td>${t.mp}</td><td>${$$(t.mr)}</td><td><b>${ro(t.mr,t.m)}</b></td><td class="gl">${$$(t.g)}</td><td>${t.gp}</td><td>${$$(t.gr)}</td><td><b>${ro(t.gr,t.g)}</b></td><td class="gl">${C.reduce((a,c)=>a+(c.email?c.email.delivered:0),0)}</td><td>${t.e}</td><td>${$$(t.er)}</td></tr></table></div>
+ <p class="note">Do not add the three together: each platform claims its own sales and the same order can show up in more than one. Email is not in any ROAS on this page. A dash means that account does not run that channel.${ec.map(c=>' '+esc(c.short)+' email: '+esc(c.email.caution)).join('')}</p>`}
 function goalChart(){const box=$('#goal');if(!box)return;const O=order().filter(c=>c.target&&pct(c)!=null),W=Math.max(320,box.clientWidth),narrow=W<640,rowH=narrow?52:58,H=O.length*rowH+34,L=narrow?64:150,RG=narrow?120:220,cap=300,X=v=>L+Math.min(v,cap)/cap*(W-L-RG);
  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;[0,100,200,300].forEach(v=>s+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${H-24}" stroke="${v===100?'#F1EEE6':'#1F1F22'}" stroke-width="${v===100?2:1}"/><text x="${X(v)}" y="${H-6}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#8C8A84">${v===100?'goal':v+'%'}</text>`);
  O.forEach((c,i)=>{const v=pct(c),y=i*rowH+6,bad=v<100,w=X(v)-L,bh=rowH-18;
@@ -280,10 +292,10 @@ function account(c,tab){
  ${[0,1].map(k=>`<div class="big x ${k?'cl-b':'cl-a'}">${m.roas==null?'—':m.roas.toFixed(2)}<i>x</i></div>`).join('')}
  <div class="side">${c.meta_act?`<a target="_blank" rel="noopener" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${encodeURIComponent(c.meta_act)}">Ads Manager ↗</a>`:''}${c.asana?`<a target="_blank" rel="noopener" href="${safe(c.asana)}">Asana ↗</a>`:''}${c.notion?`<a target="_blank" rel="noopener" href="${safe(c.notion)}">Notion ↗</a>`:''}</div></section>
  <div class="verdict"><span class="flag" style="background:${ST[HL(c)]}">${SL[HL(c)]}</span><p>${esc(lead(c))}<span>${esc(c.why)}</span></p></div>
- <nav class="tabs">${[['overview','Overview',''],['analytics','Analytics',''],['ads','Ad board',n],['tasks','Tasks',c.tasks.length]].map(([k,l,s])=>`<a href="#/a/${c.id}${k==='overview'?'':'/'+k}" class="${tab===k?'on':''}">${l}${s!==''?`<sup class="${k==='tasks'&&late?'hot':''}">${s}</sup>`:''}</a>`).join('')}</nav>
+ <nav class="tabs">${[['overview','Overview',''],['analytics','Analytics',''],['ads','Ad board',n],...(c.email?[['email','Email','']]:[]),['tasks','Tasks',c.tasks.length]].map(([k,l,s])=>`<a href="#/a/${c.id}${k==='overview'?'':'/'+k}" class="${tab===k?'on':''}">${l}${s!==''?`<sup class="${k==='tasks'&&late?'hot':''}">${s}</sup>`:''}</a>`).join('')}</nav>
  <div class="pad" id="tab"></div></div>`;
  window.__charts=[];
- ({overview,analytics,ads:board,tasks}[tab]||overview)(c);
+ ({overview,analytics,ads:board,tasks,...(c.email?{email:emailTab}:{})}[tab]||overview)(c);
  $('#tab').insertAdjacentHTML('beforeend',foot());
 }
 
@@ -357,6 +369,15 @@ function shot(c){const box=$('#shot');if(!box)return;const ads=[...c.ads.live,..
 }
 function split(c){const m=c.mtd;const row=(lab,a,b)=>{const tt=a+b||1,pa=a/tt*100;return `<div class="srow"><span class="lab">${lab}</span><div class="bar"><div style="width:${pa}%;background:#F1EEE6">${pa>=12?'Meta '+pa.toFixed(0)+'%':''}</div><div style="width:${100-pa}%;background:#5FD3FF">${100-pa>=12?'Google '+(100-pa).toFixed(0)+'%':''}</div></div><span class="v">${$$(a)} · <span style="color:#5FD3FF">${$$(b)}</span></span></div>`};
  $('#split').innerHTML=row('Spend',m.meta,m.google)+row('Revenue',m.meta_rev,m.google_rev)+`<p class="note">ROAS: Meta ${x2(m.meta?m.meta_rev/m.meta:null)} · Google ${x2(m.google?m.google_rev/m.google:null)}. Each platform credits its own sales, so the two can overlap.</p>`}
+
+/* email */
+function emailTab(c){const e=c.email,pc=(a,b)=>b?(a/b*100).toFixed(0)+'%':'—',pc1=(a,b)=>b?(a/b*100).toFixed(1)+'%':'—',span=`${md(e.first_send)}–${md(e.through)}`,SC={SENT:'#C6F432',SCHEDULED:'#FFC233',DRAFT:'#55544F'},stale=e.through<D.through;
+ $('#tab').innerHTML=`<div class="blk"><div class="h2"><h2 class="x">Email so far</h2><span class="n">${esc(e.platform)} · emails sent ${span}${stale?' · not refreshed since':''}</span></div>
+ <div class="read four"><div><label>Delivered</label><b>${e.delivered}</b><em>${e.bounced} bounced</em></div><div><label>Opened</label><b>${pc(e.opens,e.delivered)}</b><em>${e.opens} opens</em></div><div><label>Clicked</label><b>${pc1(e.clicks,e.delivered)}</b><em>${e.clicks} clicks · ${e.unsubs} unsubscribed</em></div><div><label>Revenue credited</label><b style="color:var(--c)">${$$(e.revenue)}</b><em>${e.orders} orders</em></div></div>
+ <p class="note">${e.caution?esc(e.caution)+' ':''}Email revenue is not in the ROAS at the top of this page. Opens run high because Apple Mail opens emails by itself.</p></div>
+ <div class="blk"><div class="h2"><h2 class="x">Automatic emails</h2><span class="n">live flows, best earners first</span></div><div class="boxwrap"><table class="box"><tr><th>Flow</th><th>Delivered</th><th>Opened</th><th>Clicked</th><th>Orders</th><th>Revenue</th></tr>${[...e.flows].sort((a,b)=>b.revenue-a.revenue||b.delivered-a.delivered).map(f=>`<tr><td>${esc(f.name)}</td><td>${f.delivered}</td><td>${pc(f.opens,f.delivered)}</td><td>${pc(f.clicks,f.delivered)}</td><td>${f.orders}</td><td>${$$(f.revenue)}</td></tr>`).join('')}</table></div></div>
+ <div class="blk split"><div><div class="h2"><h2 class="x">Campaigns</h2><span class="n">one-time sends</span></div><div class="radio">${[...e.campaigns].sort((a,b)=>a.date.localeCompare(b.date)).map(k=>`<div style="--lc:${SC[k.status]||'#55544F'}"><span>${esc(k.status)}</span><span><b>${md(k.date)}</b> · ${esc(k.name)}<br><span class="m" style="font-size:11.5px;color:#8C8A84">${esc(k.note)}</span></span></div>`).join('')||'<div class="empty">No campaigns.</div>'}</div></div>
+ <div><div class="h2"><h2 class="x">Lists</h2><span class="n">as of ${md(e.pulled)}</span></div><div class="read">${e.lists.map(l=>`<div><label>${esc(l.name)}</label><b>${l.n.toLocaleString('en-US')}</b><em>people</em></div>`).join('')}</div></div></div>`}
 
 /* ad board */
 function card(c,a){const t=c.target,ro=a.roas,early=!a.spend||a.spend<20,bad=!early&&t&&ro!=null&&ro<t;
